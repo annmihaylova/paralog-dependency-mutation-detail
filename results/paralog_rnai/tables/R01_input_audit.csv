@@ -1,0 +1,2 @@
+rnai_rows,id_type,matched_to_model,duplicated_ids,lines_with_all_omics,lines_without_crispr,rnai_genes,pair_B_genes_in_rnai,pair_B_genes
+712,ACH,707,0,572,63,17023,231,259

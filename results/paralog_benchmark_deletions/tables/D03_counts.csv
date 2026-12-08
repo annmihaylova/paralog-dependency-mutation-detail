@@ -1,0 +1,8 @@
+item,value
+paralog pairs analysed,1664
+signal paralog pairs,10
+  of them chrY-like,0
+  of them with >= 3 HD lines (non-Y),4
+  of them also signal in mutation-only run,5
+controls analysed,931
+control signals,0

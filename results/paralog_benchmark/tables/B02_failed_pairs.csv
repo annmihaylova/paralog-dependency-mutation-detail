@@ -1,0 +1,15 @@
+pair_id,error
+control|BCORL1|PARG,too few mutants after joining B
+control|BCOR|SARM1,too few mutants after joining B
+control|CDKN2A|PLAAT1,too few mutants after joining B
+control|CDKN2A|STRIT1,too few mutants after joining B
+control|CREBBP|ASDURF,too few mutants after joining B
+control|KMT2B|TRAPPC2,too few mutants after joining B
+control|KMT2D|MRLN,too few mutants after joining B
+control|NOTCH1|PAGE2B,too few mutants after joining B
+paralog|DNAH9|DNAH17,too few mutants after joining B
+paralog|DNAH9|DNAH8,too few mutants after joining B
+paralog|DOCK3|DOCK1,too few mutants after joining B
+paralog|FAT1|FAT3,too few mutants after joining B
+paralog|INPPL1|INPP5D,too few mutants after joining B
+paralog|SMAD4|SMAD5,too few mutants after joining B

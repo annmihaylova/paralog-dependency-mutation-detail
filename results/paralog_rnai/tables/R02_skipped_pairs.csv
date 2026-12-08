@@ -1,0 +1,46 @@
+pair_id,reason
+control|ACVR2A|STX10,B not in RNAi matrix
+control|ARID1A|KCNK4,B not in RNAi matrix
+control|ARID1B|NGDN,B not in RNAi matrix
+control|BCORL1|MRPL50,B not in RNAi matrix
+control|BCOR|IL12RB2,B not in RNAi matrix
+control|BCOR|MAP10,B not in RNAi matrix
+control|CDH11|FAR1,too few altered lines in the RNAi cohort
+control|CDH11|JMJD7,too few altered lines in the RNAi cohort
+control|CDH1|STMND1,B not in RNAi matrix
+control|CDH1|TMPPE,B not in RNAi matrix
+control|CDKN2A|LCE2A,B not in RNAi matrix
+control|CDKN2A|TM2D1,B not in RNAi matrix
+control|DMD|OR52K1,B not in RNAi matrix
+control|DMD|RHOXF2B,B not in RNAi matrix
+control|DOCK3|PRAMEF12,B not in RNAi matrix
+control|JAK1|TNN,B not in RNAi matrix
+control|PDS5B|YTHDF2,B not in RNAi matrix
+control|RNF43|BMT2,too few altered lines in the RNAi cohort
+control|RNF43|CRYGA,too few altered lines in the RNAi cohort
+control|RNF43|SSC5D,B not in RNAi matrix
+control|SLK|SMIM7,B not in RNAi matrix
+control|SLK|ZNF284,B not in RNAi matrix
+control|SMAD4|UTP14C,B not in RNAi matrix
+control|SPANXN4|FAM171A1,B not in RNAi matrix
+control|STAG2|ABHD17C,B not in RNAi matrix
+control|STAG2|FAM184A,too few altered lines in the RNAi cohort
+control|STAG2|GLTP,too few altered lines in the RNAi cohort
+control|TP53|FAM219A,B not in RNAi matrix
+paralog|CDH11|CDH10,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH18,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH19,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH20,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH22,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH26,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH7,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH8,too few altered lines in the RNAi cohort
+paralog|CDH11|CDH9,B not in RNAi matrix
+paralog|CDH11|CDHR1,too few altered lines in the RNAi cohort
+paralog|CDH1|CDH9,B not in RNAi matrix
+paralog|DNAH9|DNAH14,B not in RNAi matrix
+paralog|DNAH9|DNAH3,B not in RNAi matrix
+paralog|PDS5B|PDS5A,B not in RNAi matrix
+paralog|RNF43|ZNRF3,B not in RNAi matrix
+paralog|SPANXN4|SPANXN3,B not in RNAi matrix
+paralog|STAG2|STAG1,too few altered lines in the RNAi cohort

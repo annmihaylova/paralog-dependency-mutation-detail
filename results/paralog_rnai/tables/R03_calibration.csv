@@ -1,0 +1,5 @@
+group,n_pairs,frac_p1_below_005,n_p1_below_005,median_r_crispr_rnai
+CRISPR signal pair,3,1,3,0.61395502348027
+other paralog pair,110,0.0454545454545455,5,0.0203001282374988
+random control,129,0.0775193798449612,10,0.0349130274386037
+secondary candidate,2,0,0,0.327237400369898
