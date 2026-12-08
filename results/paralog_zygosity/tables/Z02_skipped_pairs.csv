@@ -1,0 +1,15 @@
+pair_id,reason
+control|BCORL1|PARG,too few mutants
+control|BCOR|SARM1,too few mutants
+control|CDKN2A|PLAAT1,too few mutants
+control|CDKN2A|STRIT1,too few mutants
+control|CREBBP|ASDURF,too few mutants
+control|KMT2B|TRAPPC2,too few mutants
+control|KMT2D|MRLN,too few mutants
+control|NOTCH1|PAGE2B,too few mutants
+paralog|DNAH9|DNAH17,too few mutants
+paralog|DNAH9|DNAH8,too few mutants
+paralog|DOCK3|DOCK1,too few mutants
+paralog|FAT1|FAT3,too few mutants
+paralog|INPPL1|INPP5D,too few mutants
+paralog|SMAD4|SMAD5,too few mutants

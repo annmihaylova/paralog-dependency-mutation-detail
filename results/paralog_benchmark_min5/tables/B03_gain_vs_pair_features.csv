@@ -1,0 +1,16 @@
+gain,feature,stat,value
+G_category,min_sequence_identity,spearman_rho,-0.043789915557336
+G_category,closest,median_TRUE_minus_FALSE,-0.000148449302105308
+G_category,WGD,median_TRUE_minus_FALSE,-0.000137237770043597
+G_category,in_same_complex,median_TRUE_minus_FALSE,0.000518403808588114
+G_category,screen_SL,median_SL_minus_notSL,0.0223321607539174
+G_paralog_expr,min_sequence_identity,spearman_rho,-0.0269246731162133
+G_paralog_expr,closest,median_TRUE_minus_FALSE,0.000125607638380862
+G_paralog_expr,WGD,median_TRUE_minus_FALSE,4.38310901540312e-05
+G_paralog_expr,in_same_complex,median_TRUE_minus_FALSE,0.00201407891240951
+G_paralog_expr,screen_SL,median_SL_minus_notSL,0.00784402271494176
+G_variant,min_sequence_identity,spearman_rho,-0.0730004424073342
+G_variant,closest,median_TRUE_minus_FALSE,0.000340225363445787
+G_variant,WGD,median_TRUE_minus_FALSE,-0.000114008512053745
+G_variant,in_same_complex,median_TRUE_minus_FALSE,0.000498383260042062
+G_variant,screen_SL,median_SL_minus_notSL,-0.000433832120689801

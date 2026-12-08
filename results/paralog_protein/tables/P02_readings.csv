@@ -1,0 +1,7 @@
+item,value
+Primary dataset,ProCan
+Genes analysable,2
+"Genes with status 2 < status 1, one-sided p < 0.05",0
+"Pooled status 2 - status 1 (protein z), 95% CI","-1.01 [-2.30, 0.29]"
+Reading: status 2 means loss of A protein (>= 4 genes and pooled CI < 0),FALSE
+Possible-bi positions (primary),0.96

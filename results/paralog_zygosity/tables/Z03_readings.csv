@@ -1,0 +1,10 @@
+item,value
+Signal pairs analysed,5
+"Pairs with beta(bi) < beta(mono), one-sided p < 0.05",5
+"Pooled bi - mono (CRISPR), 95% CI","-0.526 [-0.635, -0.416]"
+Reading: dependency follows biallelic loss (>= 4 of 5 and pooled CI < 0),TRUE
+"Median G_zyg over signal pairs, 95% cluster CI","0.0052 [-0.0090, 0.0095]"
+Reading: zygosity predicts better than DepMap status,FALSE
+Z5a pooled with MSIScore covariate,"-0.530 [-0.641, -0.420]"
+Z5b pooled without MSI-high lines,"-0.457 [-0.592, -0.323]"
+Z5 conclusion holds,TRUE
