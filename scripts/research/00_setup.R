@@ -119,11 +119,14 @@ save_table <- function(x, name) {
   fwrite(as.data.table(x), file.path(cfg[["table_dir"]], name))
 }
 
-# record R version and package versions
-writeLines(c(
-  paste("DepMap release:", cfg[["release"]]),
-  paste("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
-  capture.output(sessionInfo())
-), file.path(cfg[["out_dir"]], "session_info.txt"))
+# record R version and package versions; called at the end of run_all.R, when every package
+# used by the run is loaded (sourcing this file alone, e.g. from a test, does not write it)
+write_session_info <- function() {
+  writeLines(c(
+    paste("DepMap release:", cfg[["release"]]),
+    paste("Generated:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")),
+    capture.output(sessionInfo())
+  ), file.path(cfg[["out_dir"]], "session_info.txt"))
+}
 
 message("Research setup: ", cfg[["out_dir"]])

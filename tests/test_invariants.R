@@ -1,7 +1,6 @@
 # verify grouped folds and model definitions on synthetic data
 
 source(file.path("scripts", "research", "00_setup.R"))
-old_out <- cfg[["out_dir"]]
 cfg[["out_dir"]] <- tempfile("depmap_smoke_")
 cfg[["table_dir"]] <- file.path(cfg[["out_dir"]], "tables")
 cfg[["figure_dir"]] <- file.path(cfg[["out_dir"]], "figures")

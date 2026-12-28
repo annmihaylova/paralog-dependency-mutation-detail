@@ -45,7 +45,7 @@ extended_comparisons <- data.table::data.table(
          "O_expression_interaction_CN", "M_continuous_AF",
          "M_continuous_AF", "I_compact_variant", "J_expression_ratio")
 )
-extended_comparisons[, comparison := paste(from, "to", sep = " -> ")]
+extended_comparisons[, comparison := paste(from, to, sep = " -> ")]
 
 # verify that all requested models are present for every pair
 required_models <- unique(c(extended_comparisons[["from"]], extended_comparisons[["to"]]))

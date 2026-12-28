@@ -104,6 +104,40 @@ How much do variant-level mutation annotations and target-paralog expression exp
 | CREBBP -> EP300 | J_expression_ratio | 0.5569 | 0.4193 |
 | CREBBP -> EP300 | SELECTED_INNER_CV | 0.5544 | 0.4186 |
 
+## Ladder steps on mutant lines
+
+Patient bootstrap and sign-flip test on fixed out-of-fold predictions (`13_patient_bootstrap_comparisons.csv`);
+q is BH over all 64 mutant-line comparisons of step 13.
+
+| Pair | From | To | RMSE gain | Conditional 95% interval | p | Exploratory q |
+|---|---|---|---:|---|---:|---:|
+| ARID1A -> ARID1B | K_no_mutation | A_binary | 0.0509 | [0.0264, 0.0711] | 0.0005 | 0.0064 |
+| ARID1A -> ARID1B | A_binary | B_category | 0.0235 | [0.0034, 0.0429] | 0.0215 | 0.0871 |
+| ARID1A -> ARID1B | B_category | C_plus_CN | 0.0003 | [-0.0004, 0.0009] | 0.4213 | 0.5343 |
+| ARID1A -> ARID1B | C_plus_CN | D_full | 0.0026 | [-0.0028, 0.0076] | 0.3468 | 0.4933 |
+| ARID1A -> ARID1B | B_category | E_target_expression | 0.0130 | [0.0030, 0.0220] | 0.0185 | 0.0871 |
+| ARID1A -> ARID1B | E_target_expression | F_mutation_interaction | 0.0070 | [-0.0005, 0.0140] | 0.0850 | 0.2203 |
+| SMARCA4 -> SMARCA2 | K_no_mutation | A_binary | 0.0149 | [-0.0211, 0.0470] | 0.3843 | 0.5137 |
+| SMARCA4 -> SMARCA2 | A_binary | B_category | 0.0246 | [-0.0053, 0.0496] | 0.1309 | 0.2793 |
+| SMARCA4 -> SMARCA2 | B_category | C_plus_CN | 0.0002 | [-0.0017, 0.0023] | 0.8351 | 0.8908 |
+| SMARCA4 -> SMARCA2 | C_plus_CN | D_full | -0.0065 | [-0.0175, 0.0032] | 0.2214 | 0.3829 |
+| SMARCA4 -> SMARCA2 | B_category | E_target_expression | 0.0131 | [0.0096, 0.0167] | 0.0005 | 0.0064 |
+| SMARCA4 -> SMARCA2 | E_target_expression | F_mutation_interaction | 0.0484 | [0.0152, 0.0771] | 0.0090 | 0.0640 |
+| STAG2 -> STAG1 | K_no_mutation | A_binary | 0.1685 | [0.0473, 0.2722] | 0.0165 | 0.0871 |
+| STAG2 -> STAG1 | A_binary | B_category | 0.0562 | [-0.0234, 0.1231] | 0.1699 | 0.3398 |
+| STAG2 -> STAG1 | B_category | C_plus_CN | 0.0021 | [-0.0011, 0.0049] | 0.2134 | 0.3794 |
+| STAG2 -> STAG1 | C_plus_CN | D_full | 0.0173 | [-0.0146, 0.0500] | 0.3003 | 0.4470 |
+| STAG2 -> STAG1 | B_category | E_target_expression | 0.0202 | [0.0027, 0.0382] | 0.0365 | 0.1167 |
+| STAG2 -> STAG1 | E_target_expression | F_mutation_interaction | 0.0153 | [-0.0076, 0.0416] | 0.2354 | 0.3964 |
+| CREBBP -> EP300 | K_no_mutation | A_binary | 0.0225 | [-0.0175, 0.0572] | 0.2914 | 0.4470 |
+| CREBBP -> EP300 | A_binary | B_category | 0.0173 | [-0.0195, 0.0542] | 0.3853 | 0.5137 |
+| CREBBP -> EP300 | B_category | C_plus_CN | 0.0032 | [-0.0038, 0.0114] | 0.4508 | 0.5548 |
+| CREBBP -> EP300 | C_plus_CN | D_full | 0.0065 | [-0.0221, 0.0298] | 0.6562 | 0.7368 |
+| CREBBP -> EP300 | B_category | E_target_expression | -0.0068 | [-0.0161, 0.0026] | 0.1874 | 0.3528 |
+| CREBBP -> EP300 | E_target_expression | F_mutation_interaction | -0.0032 | [-0.0072, 0.0006] | 0.1264 | 0.2790 |
+
+Binary to category (A_binary to B_category): the gain is positive in 4 of 4 pairs; the interval excludes 0 in 1 and q < 0.05 in 0.
+
 ## Mutation-positive variability
 
 | Pair | Status | n | Weak > -0.25 | Strong <= -0.5 |
@@ -153,6 +187,8 @@ How much do variant-level mutation annotations and target-paralog expression exp
 | CREBBP -> EP300 | U3_target_expression_AF | U5_full_variants | -0.0049 | [-0.0184, 0.0099] | 0.7618 |
 | CREBBP -> EP300 | U6_target_expression_sum_AF | U3_target_expression_AF | 0.0032 | [-0.0378, 0.0348] | 1.0000 |
 | CREBBP -> EP300 | U3_target_expression_AF | U7_status_expression_interaction | -0.0005 | [-0.0052, 0.0042] | 0.9927 |
+
+Mutant-only comparisons with exploratory q < 0.05: 0 of 32 (smallest q = 0.2319).
 
 ## Target-expression subgroup analyses
 
