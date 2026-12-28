@@ -2,9 +2,8 @@
 data/raw/
 data/processed/
 
-# caches and local run logs
+# caches
 results/*/cache/
-results/paralog_*/session_info.txt
 
 # private notes
 notes/

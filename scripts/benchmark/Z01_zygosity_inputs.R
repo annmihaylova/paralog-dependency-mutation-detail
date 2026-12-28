@@ -16,19 +16,7 @@ v <- v[A_entrez %in% genes_A]
 gt_audit <- v[, .(n = .N, min_af = min(AF), max_af = max(AF)), by = GT]
 zsave(gt_audit, "Z01_genotype_vs_af.csv")
 
-classify <- function(af, gt, ps) {
-  hom <- gt %in% c("1|1", "1/1") | af >= zcfg$hom_af
-  if (any(hom)) return("hom")
-  phased <- gt %in% c("0|1", "1|0") & !is.na(ps)
-  if (length(af) >= 2L) {
-    for (s in unique(ps[phased])) if (uniqueN(gt[phased & ps == s]) > 1L) return("trans")
-    if (all(phased) && uniqueN(ps) == 1L && uniqueN(gt) == 1L) return("multi_cis")
-    return("multi_unphased")
-  }
-  if (all(af < zcfg$subclonal_af)) return("subclonal")
-  "het"
-}
-zyg <- v[, .(zclass = classify(AF, GT, PS), n_var = .N, z_sum_af = sum(AF), z_max_af = max(AF)), by = .(ModelID, A_entrez)]
+zyg <- v[, .(zclass = classify_zygosity(AF, GT, PS), n_var = .N, z_sum_af = sum(AF), z_max_af = max(AF)), by = .(ModelID, A_entrez)]
 zyg[, zyg := fcase(zclass %in% c("hom", "trans"), "bi", zclass == "multi_unphased", "possible_bi", default = "mono")]
 
 # MSI score (default entries)
