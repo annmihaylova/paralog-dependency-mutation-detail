@@ -29,6 +29,10 @@ Signal pair = β(binary) < 0 with BH q < 0.05 (cluster-robust SE by patient).
 - 4 paralog pairs have significant **positive** β (weaker dependency in mutants): RB1→RBL1, RB1→RBL2,
   CDH11→CDH18, DOCK3→DOCK2.
 - Controls: 0 of 157 with q < 0.05.
+- Note added 2026-12-25 (post hoc, `results/paralog_checks/CHECKS_RESULTS.md`): no control passes BH, but 9.6% of
+  controls reach nominal p < 0.05 for the binary call and for status 2, so the cluster-robust p-values are about
+  twice too small. With the status-2 coefficient as the signal rule, CREBBP → EP300 (q = 0.013) would also be a
+  signal pair.
 
 ## Prediction ladder (mutant lines, patient-grouped nested CV)
 

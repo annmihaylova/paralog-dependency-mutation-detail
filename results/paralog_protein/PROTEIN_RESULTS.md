@@ -28,6 +28,9 @@ Protein z-scores are relative to wild-type lines of the same dataset.
 - ProCan: only 2 genes analysable, pooled −1.01 [−2.30, 0.29]. Pre-specified reading
   ("≥ 4 genes, pooled CI < 0") **not met**.
 - CCLE (replication): pooled −2.05 [−2.50, −1.60]; bi − mono pooled −3.45 [−3.88, −3.01] over 4 genes.
+- Note added 2026-12-25 (post hoc, `results/paralog_checks/CHECKS_RESULTS.md`): the CCLE genes differ strongly
+  (I² = 82%). The drop is about 3 SD and significant for ARID1A, EP300 and SMARCA4, and small and not significant
+  for PDS5B and CREBBP (table above); a random-effects summary gives −1.94 [−3.62, −0.27].
 
 ## Why ProCan fails: lost proteins are not detected (P4, exploratory test)
 
