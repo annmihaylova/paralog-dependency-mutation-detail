@@ -45,12 +45,16 @@ Repeated CV folds are correlated and are not independent biological replicates.
 ## Conditional bootstrap by incremental feature group
 | Pair | Step | n mutant | RMSE gain | Conditional 95% interval |
 |---|---|---:|---:|---:|
+| ARID1A -> ARID1B | A_binary → B_category | 139 | 0.0191 | [0.0012, 0.0385] |
 | ARID1A -> ARID1B | B_category → C_plus_CN | 139 | 0.0003 | [-0.0003, 0.0009] |
 | ARID1A -> ARID1B | C_plus_CN → D_full | 139 | 0.0020 | [-0.0033, 0.0072] |
+| SMARCA4 -> SMARCA2 | A_binary → B_category | 62 | 0.0226 | [-0.0065, 0.0478] |
 | SMARCA4 -> SMARCA2 | B_category → C_plus_CN | 62 | 0.0001 | [-0.0022, 0.0023] |
 | SMARCA4 -> SMARCA2 | C_plus_CN → D_full | 62 | -0.0064 | [-0.0137, 0.0005] |
+| STAG2 -> STAG1 | A_binary → B_category | 29 | 0.0647 | [-0.0258, 0.1323] |
 | STAG2 -> STAG1 | B_category → C_plus_CN | 29 | 0.0010 | [-0.0015, 0.0033] |
 | STAG2 -> STAG1 | C_plus_CN → D_full | 29 | 0.0106 | [-0.0247, 0.0451] |
+| CREBBP -> EP300 | A_binary → B_category | 65 | 0.0182 | [-0.0187, 0.0535] |
 | CREBBP -> EP300 | B_category → C_plus_CN | 65 | 0.0032 | [-0.0032, 0.0108] |
 | CREBBP -> EP300 | C_plus_CN → D_full | 65 | 0.0090 | [-0.0165, 0.0320] |
 

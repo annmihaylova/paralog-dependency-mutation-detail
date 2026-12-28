@@ -110,6 +110,26 @@ for (i in seq_len(nrow(extended_summary))) {
     d[["pair"]], d[["model"]], format_number(d[["RMSE_mean"]]),
     format_number(d[["MAE_mean"]])))
 }
+# ladder steps on mutant lines from step 13 (patient bootstrap on fixed out-of-fold predictions)
+ladder_from <- c("K_no_mutation", "A_binary", "B_category", "C_plus_CN", "B_category", "E_target_expression")
+ladder_to <- c("A_binary", "B_category", "C_plus_CN", "D_full", "E_target_expression", "F_mutation_interaction")
+report <- c(report, "", "## Ladder steps on mutant lines", "",
+            "Patient bootstrap and sign-flip test on fixed out-of-fold predictions (`13_patient_bootstrap_comparisons.csv`);",
+            "q is BH over all 64 mutant-line comparisons of step 13.", "",
+            "| Pair | From | To | RMSE gain | Conditional 95% interval | p | Exploratory q |",
+            "|---|---|---|---:|---|---:|---:|")
+for (pair_name in pairs[["pair"]]) for (k in seq_along(ladder_from)) {
+  d <- extended_tests[pair == pair_name & group == "mutated" & from == ladder_from[k] & to == ladder_to[k]]
+  if (nrow(d) != 1L) stop("Expected one step-13 row for ", pair_name, ": ", ladder_from[k], " -> ", ladder_to[k])
+  report <- c(report, paste0("| ", pair_name, " | ", d[["from"]], " | ", d[["to"]], " | ",
+    format_number(d[["rmse_gain"]]), " | [", format_number(d[["ci_low"]]), ", ", format_number(d[["ci_high"]]),
+    "] | ", format_number(d[["p_swap"]]), " | ", format_number(d[["q_BH_exploratory"]]), " |"))
+}
+ab <- extended_tests[group == "mutated" & from == "A_binary" & to == "B_category"]
+report <- c(report, "",
+  sprintf("Binary to category (A_binary to B_category): the gain is positive in %d of %d pairs; the interval excludes 0 in %d and q < 0.05 in %d.",
+          sum(ab[["rmse_gain"]] > 0), nrow(ab), sum(ab[["ci_low"]] > 0), sum(ab[["q_BH_exploratory"]] < 0.05)))
+
 report <- c(report, "", "## Mutation-positive variability", "",
             "| Pair | Status | n | Weak > -0.25 | Strong <= -0.5 |",
             "|---|---:|---:|---:|---:|")
@@ -129,6 +149,10 @@ for (i in seq_len(nrow(mutant_gain))) {
     format_number(d[["ci_low"]]), ", ", format_number(d[["ci_high"]]),
     "] | ", format_number(d[["q_BH_exploratory"]]), " |"))
 }
+report <- c(report, "",
+  sprintf("Mutant-only comparisons with exploratory q < 0.05: %d of %d (smallest q = %s).",
+          sum(mutant_gain[["q_BH_exploratory"]] < 0.05, na.rm = TRUE), nrow(mutant_gain),
+          format_number(min(mutant_gain[["q_BH_exploratory"]], na.rm = TRUE))))
 report <- c(report, "", "## Target-expression subgroup analyses", "",
             "Thresholds are exploratory cutoffs in log2(TPM + 1) and were not chosen on an independent dataset",
             "")

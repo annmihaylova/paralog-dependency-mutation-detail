@@ -33,4 +33,5 @@ source(file.path(script_dir, "17_expression_response.R"))
 source(file.path(script_dir, "18_extended_lineage_holdout.R"))
 source(file.path(script_dir, "19_extended_report.R"))
 
+write_session_info()
 message("all research analyses completed")

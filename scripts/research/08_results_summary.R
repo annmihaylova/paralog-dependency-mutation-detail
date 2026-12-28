@@ -74,9 +74,12 @@ lines <- c(lines, "", "## Conditional bootstrap by incremental feature group",
            "|---|---|---:|---:|---:|")
 for (i in seq_len(nrow(pairs))) {
   p <- pairs[["pair"]][i]
-  for (from_name in c("A_binary", "B_category", "C_plus_CN")) {
-    d <- bootstrap_results[pair == p & group == "mutated" & from == from_name]
-    if (nrow(d) != 1L) next
+  step_from <- c("A_binary", "B_category", "C_plus_CN")
+  step_to <- c("B_category", "C_plus_CN", "D_full")
+  for (k in seq_along(step_from)) {
+    d <- bootstrap_results[pair == p & group == "mutated" &
+                             from == step_from[k] & to == step_to[k]]
+    if (nrow(d) != 1L) stop("Expected one bootstrap row for ", p, ": ", step_from[k], " -> ", step_to[k])
     lines <- c(lines, sprintf("| %s | %s → %s | %d | %s | [%s, %s] |",
       p, d[["from"]], d[["to"]], d[["n_lines"]],
       fmt(d[["rmse_gain"]]), fmt(d[["bootstrap_low_2.5"]]),
