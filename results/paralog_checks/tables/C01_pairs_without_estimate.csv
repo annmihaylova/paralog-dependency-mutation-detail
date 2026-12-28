@@ -1,0 +1,4 @@
+analysis,pair,n_mutant_lines,n_msi_high_mutant_lines
+"Z5b CRISPR, MSI-high excluded",PDS5B -> PDS5A,41,31
+"Z7 RNAi, bi - mono",PDS5B -> PDS5A,41,31
+"Z7 RNAi, bi - mono",STAG2 -> STAG1,29,4

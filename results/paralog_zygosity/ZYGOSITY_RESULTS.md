@@ -37,6 +37,15 @@ Genes A of the benchmark, mutant lines (`Z01_status_vs_zygosity_all_genes.csv`):
 - RNAi (3 testable pairs): bi − mono pooled −0.33 [−0.43, −0.22]; p < 0.05 in all 3
   (ARID1A −0.56, EP300 −0.22, SMARCA4 −0.27).
 
+Note added 2026-12-25 (post hoc, `results/paralog_checks/CHECKS_RESULTS.md`):
+- The pooled values above are inverse-variance means that assume one common difference. The pairs differ strongly
+  (I² = 85%); a random-effects summary gives −0.69 [−1.16, −0.22] for CRISPR and −0.35 [−0.84, 0.14] for RNAi.
+  The per-pair rows carry the result; the pooled number should not be quoted alone.
+- "Without MSI-high lines" pools 4 pairs: PDS5B → PDS5A has no estimate there (31 of its 41 mutant lines are
+  MSI-high), so for this pair only the MSIScore covariate model addresses MSI.
+- The one-sided p-values use HC1 cluster-robust errors, which are too small when a group has few lines
+  (about 10% of random controls reach nominal p < 0.05 in the benchmark).
+
 ## Z2: lines with several unphased variants sit in between
 
 Position of "possible bi" on the mono (0) → bi (1) scale, patient bootstrap:
