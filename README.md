@@ -8,6 +8,10 @@ Main result: in every pair where a mutation-linked paralog dependency is found, 
 
 None of the paralog pairs is new. The contribution is the zygosity analysis: earlier systematic studies either did not separate mono- from biallelic loss in cell-line dependencies, or studied zygosity in patient tumours without dependency data (see [References](#references)). This is exploratory secondary-data analysis; all results are associations.
 
+![Dependency on the paralog by zygosity of gene-A loss, in CRISPR and RNAi screens](results/paralog_zygosity/figures/Z_Figure_1_zygosity_effects.png)
+
+*Difference in the effect of losing gene B versus wild-type lines, by zygosity of the gene-A loss. More negative means stronger dependency; numbers are cell lines.*
+
 ## Main results
 
 Numbers are copied from the result files in `results/`; each section names its file.
@@ -98,7 +102,7 @@ Only rows with `IsDefaultEntryForModel == "Yes"` are used; tables are joined by 
 R 4.3 or newer:
 
 ```r
-install.packages(c("data.table", "glmnet", "sandwich", "lmtest", "ggplot2"))
+install.packages(c("data.table", "glmnet", "sandwich", "lmtest", "ggplot2", "R.utils"))
 ```
 
 Open `ARID1B-dependency.Rproj` in RStudio so that the working directory is the project root. The steps depend on each other's caches, so run them in this order:
@@ -108,11 +112,7 @@ source("run_benchmark.R")          # paralog benchmark -> results/paralog_benchm
 source("run_rnai_validation.R")    # RNAi -> results/paralog_rnai/
 source("run_zygosity.R")           # zygosity -> results/paralog_zygosity/
 source("run_protein.R")            # protein -> results/paralog_protein/
-
-# deletion-aware benchmark (no single runner yet)
-source("scripts/benchmark/B00_setup.R")
-for (s in c("D01_deletion_inputs", "D02_deletion_pairs", "D03_deletion_meta", "D04_deletion_figures"))
-  source(file.path("scripts/benchmark", paste0(s, ".R")))
+source("run_deletions.R")          # homozygous deletions -> results/paralog_benchmark_deletions/
 
 # original four-pair analysis -> results/final_mutation_biomarkers/
 source("scripts/research/run_all.R")
@@ -131,6 +131,7 @@ source("tests/test_invariants.R")
 
 | Folder | Contents |
 |---|---|
+| `run_*.R` | One runner per benchmark step, started from the project root |
 | `scripts/benchmark/` | Plans (`PLAN*.md`) and code: B = benchmark, D = deletions, R = RNAi, Z = zygosity, P = protein |
 | `scripts/research/` | Original four-pair pipeline, steps 00–19 (see `results/final_mutation_biomarkers/RESULTS_SUMMARY.md` and `EXTENDED_RESULTS.md`) |
 | `results/paralog_*/` | One folder per benchmark step: `*_RESULTS.md`, `tables/`, `figures/` |
@@ -164,9 +165,7 @@ In the original four-pair pipeline (`scripts/research/`):
 
 - Step 17 adjusts `expression_B` for `expression_A`, which is itself affected by the mutation. This inflates the apparent STAG1 increase in STAG2-mutant lines: +1.31 with the adjustment, +0.35 without it.
 - In step 16 the decoy targets are not clean controls: 38% of CREBBP-mutant lines are also ARID1A-mutant, versus 10% of other lines.
-- In step 13 the `comparison` column is labelled incorrectly; `from` and `to` are correct.
 - Lineage order, and with it some random seeds, depends on the system locale. Fix: `Sys.setlocale("LC_COLLATE", "C")` (already set in the benchmark code).
-- `tests/test_invariants.R` overwrites `session_info.txt` in the results folder.
 
 ## References
 

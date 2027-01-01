@@ -1,6 +1,17 @@
+# raw and intermediate data (see README, "Data")
 data/raw/
 data/processed/
+
+# caches and local run logs
+results/*/cache/
+results/paralog_*/session_info.txt
+
+# private notes
+notes/
+
+# R, RStudio, OS
 .Rproj.user/
 .Rhistory
 .RData
+.Ruserdata
 .DS_Store

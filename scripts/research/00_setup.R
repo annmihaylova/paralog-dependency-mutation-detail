@@ -4,7 +4,7 @@ suppressPackageStartupMessages(library(data.table))
 cfg <- list(
   release = "DepMap Public 26Q3",
   raw_dir = "data/raw",
-  out_dir = "results/final_mutation_biomarkers",
+  out_dir = Sys.getenv("RESEARCH_OUT_DIR", "results/final_mutation_biomarkers"),
   cv_repeats = 5L,
   cv_outer_folds = 5L,
   cv_inner_folds = 5L,

@@ -1,12 +1,9 @@
 # verify grouped folds and model definitions on synthetic data
 
+# write everything to a temporary folder, not to results/
+Sys.setenv(RESEARCH_OUT_DIR = tempfile("depmap_smoke_"))
 source(file.path("scripts", "research", "00_setup.R"))
-old_out <- cfg[["out_dir"]]
-cfg[["out_dir"]] <- tempfile("depmap_smoke_")
-cfg[["table_dir"]] <- file.path(cfg[["out_dir"]], "tables")
-cfg[["figure_dir"]] <- file.path(cfg[["out_dir"]], "figures")
-dir.create(cfg[["table_dir"]], recursive = TRUE)
-dir.create(cfg[["figure_dir"]], recursive = TRUE)
+Sys.unsetenv("RESEARCH_OUT_DIR")
 cfg[["extended_cv_repeats"]] <- 1L
 cfg[["extended_outer_folds"]] <- 3L
 cfg[["extended_inner_folds"]] <- 3L
